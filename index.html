@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="LUXE — Premium Fashion E-Commerce. Timeless style, curated elegance."/>
+  <title>LUXE — Premium Fashion</title>
+  <style>
+/* ================================================
+   LUXE — Premium Fashion E-Commerce
+   Author: LogiPrompt by Absar
+   ================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --gold:   #C9A84C;
+  --gold2:  #E8C97A;
+  --black:  #0C0C0C;
+  --off:    #F8F5EF;
+  --white:  #FFFFFF;
+  --grey:   #F2EDE6;
+  --muted:  #8C8070;
+  --border: #E5DDD0;
+  --serif:  'Cormorant Garamond', Georgia, serif;
+  --sans:   'Jost', sans-serif;
+  --ease:   cubic-bezier(.4,0,.2,1);
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: var(--sans); background: var(--white); color: var(--black); overflow-x: hidden; line-height: 1.6; }
+img  { max-width: 100%; display: block; }
+a    { text-decoration: none; color: inherit; }
+ul   { list-style: none; }
+
+.container { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+
+/* ── BUTTONS ── */
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 32px; font-family: var(--sans); font-size: .8rem; font-weight: 500; letter-spacing: 2.5px; text-transform: uppercase; border-radius: 2px; transition: all .3s var(--ease); cursor: pointer; border: none; }
+.btn-gold    { background: var(--gold); color: var(--white); }
+.btn-gold:hover { background: #B8942F; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,168,76,.3); }
+.btn-outline { background: transparent; color: var(--black); border: 1px solid var(--black); }
+.btn-outline:hover { background: var(--black); color: var(--white); }
+.btn-white   { background: var(--white); color: var(--black); }
+.btn-white:hover { background: var(--off); transform: translateY(-2px); }
+
+/* ── SECTION ── */
+section { padding: 96px 0; }
+.eyebrow  { font-size: .68rem; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; display: flex; align-items: center; gap: 12px; }
+.eyebrow::before { content: ''; width: 28px; height: 1px; background: var(--gold); }
+.sec-title { font-family: var(--serif); font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 300; line-height: 1.15; color: var(--black); margin-bottom: 12px; }
+.sec-title em { font-style: italic; color: var(--gold); }
+.sec-sub { font-size: .9rem; color: var(--muted); max-width: 480px; line-height: 1.78; }
+
+/* ══════════════ HEADER ══════════════ */
+#header { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 22px 0; transition: all .4s var(--ease); }
+#header.scrolled { background: rgba(255,255,255,.97); backdrop-filter: blur(16px); padding: 14px 0; border-bottom: 1px solid var(--border); box-shadow: 0 2px 20px rgba(0,0,0,.06); }
+.nav-wrap { display: flex; align-items: center; justify-content: space-between; }
+.nav-logo { display: flex; flex-direction: column; }
+.logo-name { font-family: var(--serif); font-size: 1.65rem; font-weight: 600; letter-spacing: 6px; text-transform: uppercase; line-height: 1; }
+.logo-tag  { font-size: .55rem; letter-spacing: 3.5px; color: var(--gold); text-transform: uppercase; font-weight: 500; margin-top: 2px; }
+.nav-links { display: flex; align-items: center; gap: 36px; }
+.nav-links a { font-size: .76rem; letter-spacing: 2px; text-transform: uppercase; color: var(--black); position: relative; transition: color .2s; }
+.nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 1px; background: var(--gold); transition: width .3s var(--ease); }
+.nav-links a:hover { color: var(--gold); }
+.nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+.nav-links a.active { color: var(--gold); }
+.nav-icons { display: flex; align-items: center; gap: 18px; }
+.nav-icon  { font-size: 1rem; color: var(--black); transition: color .2s; position: relative; cursor: pointer; }
+.nav-icon:hover { color: var(--gold); }
+.cart-badge { position: absolute; top: -7px; right: -8px; width: 16px; height: 16px; background: var(--gold); color: #fff; border-radius: 50%; font-size: .58rem; display: flex; align-items: center; justify-content: center; font-weight: 600; }
+.hamburger { display: none; flex-direction: column; gap: 5px; padding: 4px; background: none; border: none; cursor: pointer; }
+.hamburger span { display: block; width: 22px; height: 1.5px; background: var(--black); border-radius: 1px; transition: .3s; }
+.hamburger.active span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.hamburger.active span:nth-child(2) { opacity: 0; }
+.hamburger.active span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+.mobile-menu { display: none; flex-direction: column; background: var(--white); border-top: 1px solid var(--border); }
+.mobile-menu a { padding: 16px 32px; font-size: .8rem; letter-spacing: 2px; text-transform: uppercase; border-bottom: 1px solid var(--border); transition: all .2s; }
+.mobile-menu a:hover { color: var(--gold); background: var(--off); }
+.mobile-menu.open { display: flex; }
+
+/* ══════════════ HERO ══════════════ */
+#hero { min-height: 100vh; display: flex; align-items: stretch; overflow: hidden; background: var(--off); padding: 0; }
+.hero-grid { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; width: 100%; }
+
+.hero-content { display: flex; flex-direction: column; justify-content: center; padding: 120px 64px 80px 0; position: relative; z-index: 1; }
+.hero-eyebrow { font-size: .68rem; letter-spacing: 5px; text-transform: uppercase; color: var(--gold); margin-bottom: 28px; display: flex; align-items: center; gap: 14px; }
+.hero-eyebrow::before { content: ''; width: 36px; height: 1px; background: var(--gold); }
+.hero-title { font-family: var(--serif); font-size: clamp(3rem, 5.5vw, 5.8rem); font-weight: 300; line-height: 1.03; letter-spacing: -1px; margin-bottom: 28px; }
+.hero-title .line { display: block; }
+.hero-title .italic { font-style: italic; color: var(--gold); }
+.hero-desc  { font-size: .93rem; color: var(--muted); line-height: 1.82; margin-bottom: 40px; max-width: 400px; }
+.hero-cta   { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; margin-bottom: 60px; }
+.hero-scroll { font-size: .65rem; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 10px; }
+.scroll-line { width: 40px; height: 1px; background: var(--muted); }
+.hero-stats { display: flex; gap: 40px; padding-top: 40px; border-top: 1px solid var(--border); }
+.hs { text-align: left; }
+.hs-num   { font-family: var(--serif); font-size: 2.2rem; font-weight: 300; line-height: 1; color: var(--black); }
+.hs-label { font-size: .64rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+
+.hero-visual { position: relative; overflow: hidden; }
+.hero-img {
+  width: 100%; height: 100%;
+  background: linear-gradient(160deg, #EDD9A3 0%, #D4B483 45%, #C9A84C 100%);
+  display: flex; align-items: center; justify-content: center; font-size: 9rem; position: relative;
+}
+.hero-img::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, rgba(248,245,239,.6) 0%, transparent 30%); }
+.hero-float { position: absolute; background: var(--white); padding: 16px 20px; box-shadow: 0 12px 48px rgba(0,0,0,.12); min-width: 160px; }
+.hf1 { top: 18%; right: 5%; animation: fy 4s ease-in-out infinite; }
+.hf2 { bottom: 22%; left: 5%; animation: fy 4s ease-in-out infinite; animation-delay: -2s; }
+@keyframes fy { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.hf-tag  { font-size: .6rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.hf-name { font-family: var(--serif); font-size: 1.05rem; font-weight: 600; color: var(--black); }
+.hf-price { font-size: .78rem; color: var(--gold); font-weight: 500; margin-top: 2px; }
+
+/* ══════════════ MARQUEE ══════════════ */
+.marquee-bar { background: var(--black); padding: 13px 0; overflow: hidden; }
+.m-track { display: flex; animation: marquee 24s linear infinite; white-space: nowrap; }
+.m-item  { display: inline-flex; align-items: center; gap: 14px; padding: 0 28px; font-size: .68rem; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,.45); flex-shrink: 0; }
+.m-dot   { width: 4px; height: 4px; background: var(--gold); border-radius: 50%; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ══════════════ ABOUT ══════════════ */
+#about { background: var(--white); }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 96px; align-items: center; }
+.about-visual { position: relative; }
+.about-img {
+  aspect-ratio: 3/4; border-radius: 2px;
+  background: linear-gradient(135deg, #F0E6D0, #E8C97A 60%, #C9A84C);
+  display: flex; align-items: center; justify-content: center; font-size: 8rem;
+  position: relative; overflow: hidden;
+}
+.about-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 50%, rgba(0,0,0,.08)); }
+.about-year {
+  position: absolute; bottom: -20px; right: -20px;
+  width: 110px; height: 110px; border-radius: 50%;
+  background: var(--gold); display: flex; align-items: center; justify-content: center;
+  flex-direction: column; text-align: center; color: #fff; box-shadow: 0 8px 32px rgba(201,168,76,.4);
+}
+.ay-big   { font-family: var(--serif); font-size: 1.7rem; font-weight: 600; line-height: 1; }
+.ay-small { font-size: .55rem; letter-spacing: 1.5px; text-transform: uppercase; opacity: .85; }
+.about-copy .sec-title { margin-bottom: 24px; }
+.about-copy p { color: var(--muted); font-size: .9rem; line-height: 1.85; margin-bottom: 14px; }
+.about-pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 28px 0 32px; }
+.ap { display: flex; align-items: center; gap: 10px; font-size: .82rem; font-weight: 500; color: var(--black); }
+.ap-ic { width: 32px; height: 32px; background: var(--grey); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: .9rem; flex-shrink: 0; }
+
+/* ══════════════ SERVICES ══════════════ */
+#services { background: var(--off); }
+.services-head { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 56px; flex-wrap: wrap; gap: 24px; }
+.services-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+.sc { background: var(--white); border: 1px solid var(--border); overflow: hidden; transition: transform .3s var(--ease), box-shadow .3s; }
+.sc:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,.09); }
+.sc-img { aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center; font-size: 5rem; position: relative; overflow: hidden; }
+.sc-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 55%, rgba(0,0,0,.1)); }
+.c1 { background: linear-gradient(135deg,#F0E6D0,#E8C97A); }
+.c2 { background: linear-gradient(135deg,#E8EEF0,#B8D4DC); }
+.c3 { background: linear-gradient(135deg,#F0E8E0,#D4B898); }
+.c4 { background: linear-gradient(135deg,#EEE8F4,#C4A8CC); }
+.c5 { background: linear-gradient(135deg,#F0ECE0,#D8C880); }
+.c6 { background: linear-gradient(135deg,#EAF0E8,#A8C4A0); }
+.sc-body { padding: 22px; }
+.sc-cat  { font-size: .6rem; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+.sc-name { font-family: var(--serif); font-size: 1.18rem; font-weight: 400; margin-bottom: 8px; line-height: 1.3; }
+.sc-desc { font-size: .8rem; color: var(--muted); line-height: 1.65; margin-bottom: 14px; }
+.sc-foot { display: flex; align-items: center; justify-content: space-between; }
+.sc-price { font-family: var(--serif); font-size: 1.1rem; font-weight: 600; }
+.sc-price .was { font-size: .78rem; color: var(--muted); text-decoration: line-through; font-family: var(--sans); font-weight: 300; margin-right: 5px; }
+.sc-add { font-size: .65rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); font-weight: 500; padding: 6px 14px; border: 1px solid var(--gold); transition: all .2s; cursor: pointer; }
+.sc-add:hover { background: var(--gold); color: #fff; }
+
+/* ══════════════ TESTIMONIALS ══════════════ */
+#testimonials { background: var(--black); padding: 96px 0; }
+#testimonials .sec-title { color: var(--white); }
+#testimonials .sec-sub   { color: rgba(255,255,255,.4); }
+.testi-wrap   { position: relative; overflow: hidden; margin-top: 56px; }
+.testi-track  { display: flex; transition: transform .55s cubic-bezier(.4,0,.2,1); }
+.testi-slide  { min-width: 100%; padding: 52px; background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.07); }
+.t-stars { color: var(--gold); letter-spacing: 3px; font-size: .9rem; margin-bottom: 24px; }
+.t-quote { font-family: var(--serif); font-size: clamp(1.15rem,2vw,1.65rem); font-weight: 300; font-style: italic; color: var(--white); line-height: 1.65; margin-bottom: 36px; max-width: 760px; }
+.t-author { display: flex; align-items: center; gap: 14px; }
+.t-avatar { width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, var(--gold), var(--gold2)); display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 1.1rem; color: #fff; font-weight: 600; flex-shrink: 0; }
+.t-name { font-weight: 500; color: var(--white); font-size: .88rem; }
+.t-role { font-size: .72rem; color: rgba(255,255,255,.38); margin-top: 2px; letter-spacing: 1px; }
+.testi-controls { display: flex; align-items: center; gap: 16px; margin-top: 32px; }
+.tc-btn { width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255,255,255,.15); color: rgba(255,255,255,.6); font-size: .9rem; display: flex; align-items: center; justify-content: center; background: none; cursor: pointer; transition: all .2s; }
+.tc-btn:hover { background: var(--gold); border-color: var(--gold); color: #fff; }
+.testi-dots { display: flex; gap: 8px; margin-left: 8px; }
+.td { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.2); border: none; cursor: pointer; transition: all .25s; }
+.td.on { background: var(--gold); width: 20px; border-radius: 3px; }
+
+/* ══════════════ CONTACT ══════════════ */
+#contact { background: var(--white); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 80px; align-items: start; }
+.contact-info p { color: var(--muted); font-size: .9rem; line-height: 1.8; margin: 16px 0 36px; }
+.ci-list { display: flex; flex-direction: column; gap: 22px; }
+.ci { display: flex; align-items: center; gap: 16px; }
+.ci-ic { width: 46px; height: 46px; background: var(--grey); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.05rem; flex-shrink: 0; }
+.ci-lbl { font-size: .62rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+.ci-val { font-weight: 500; font-size: .88rem; color: var(--black); margin-top: 2px; }
+.contact-form { background: var(--off); padding: 48px; }
+.cf-title { font-family: var(--serif); font-size: 1.55rem; font-weight: 300; margin-bottom: 28px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.fg { margin-bottom: 18px; }
+.fg label { display: block; font-size: .65rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 7px; }
+.fg input, .fg select, .fg textarea { width: 100%; padding: 12px 14px; border: 1px solid var(--border); font-family: var(--sans); font-size: .87rem; color: var(--black); background: var(--white); outline: none; transition: border-color .2s, box-shadow .2s; border-radius: 1px; }
+.fg input:focus, .fg select:focus, .fg textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,168,76,.1); }
+.fg textarea { resize: vertical; min-height: 110px; }
+.fg input::placeholder, .fg textarea::placeholder { color: #C4B9AE; }
+.btn-submit { width: 100%; justify-content: center; letter-spacing: 3px; }
+
+/* ══════════════ FOOTER ══════════════ */
+#footer { background: var(--black); color: rgba(255,255,255,.45); padding: 72px 0 28px; }
+.footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,.07); }
+.fb-name { color: var(--white); font-family: var(--serif); font-size: 1.5rem; letter-spacing: 5px; text-transform: uppercase; display: block; margin-bottom: 4px; }
+.fb-tag  { display: block; font-size: .52rem; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; margin-bottom: 18px; }
+.fb-desc { font-size: .83rem; line-height: 1.78; max-width: 250px; margin-bottom: 24px; }
+.socials { display: flex; gap: 10px; }
+.soc-btn { width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,.1); display: flex; align-items: center; justify-content: center; font-size: .85rem; color: rgba(255,255,255,.4); transition: all .2s; }
+.soc-btn:hover { background: var(--gold); border-color: var(--gold); color: #fff; transform: translateY(-2px); }
+.fc h5 { font-size: .65rem; letter-spacing: 2.5px; text-transform: uppercase; color: var(--white); margin-bottom: 18px; font-weight: 500; }
+.fc ul { display: flex; flex-direction: column; gap: 10px; }
+.fc ul a { font-size: .82rem; transition: color .2s; }
+.fc ul a:hover { color: var(--gold); }
+.footer-bottom { display: flex; align-items: center; justify-content: space-between; padding-top: 24px; font-size: .76rem; flex-wrap: wrap; gap: 10px; }
+.footer-bottom span { color: var(--gold); }
+
+/* ══════════════ REVEAL ══════════════ */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s var(--ease), transform .65s var(--ease); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.d1 { transition-delay: .1s; } .d2 { transition-delay: .2s; } .d3 { transition-delay: .3s; }
+
+/* ══════════════ RESPONSIVE ══════════════ */
+@media (max-width: 1024px) {
+  .services-grid { grid-template-columns: repeat(2,1fr); }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 36px; }
+  .about-grid { gap: 56px; }
+}
+@media (max-width: 768px) {
+  section { padding: 64px 0; }
+  .nav-links, .nav-icons { display: none; }
+  .hamburger { display: flex; }
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-visual { height: 50vw; min-height: 280px; }
+  .hero-content { padding: 110px 0 48px; }
+  .about-grid { grid-template-columns: 1fr; gap: 40px; }
+  .about-year { right: 0; bottom: -14px; }
+  .services-grid { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+  .form-row { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+  .testi-slide { padding: 32px 20px; }
+  .hero-float { display: none; }
+}
+@media (max-width: 480px) {
+  .container { padding: 0 18px; }
+  .hero-title { font-size: 2.8rem; }
+  .hero-cta { flex-direction: column; align-items: flex-start; }
+  .hero-stats { flex-wrap: wrap; gap: 20px; }
+  .about-pillars { grid-template-columns: 1fr; }
+  .contact-form { padding: 28px 18px; }
+}
+
+</style>
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- ══════════════ HEADER ══════════════ -->
+<header id="header">
+  <div class="container">
+    <nav class="nav-wrap" aria-label="Main Navigation">
+      <!-- Logo -->
+      <a href="#hero" class="nav-logo">
+        <span class="logo-name">Luxe</span>
+        <span class="logo-tag">Premium Fashion</span>
+      </a>
+
+      <!-- Nav Links -->
+      <ul class="nav-links">
+        <li><a href="#about">Story</a></li>
+        <li><a href="#services">Collections</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <!-- Icons -->
+      <div class="nav-icons">
+        <span class="nav-icon"><i class="fa-regular fa-heart"></i></span>
+        <span class="nav-icon nav-cart">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-badge">0</span>
+        </span>
+        <button class="hamburger" id="hamburger" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile Navigation">
+      <a href="#about">Story</a>
+      <a href="#services">Collections</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section id="hero" aria-label="Hero Banner">
+  <div class="hero-grid container" style="max-width:100%;padding:0;">
+    <!-- Left Content -->
+    <div class="hero-content" style="padding-left: max(32px, calc((100vw - 1280px)/2 + 32px));">
+      <div class="hero-eyebrow">New Season 2026</div>
+      <h1 class="hero-title">
+        <span class="line">Wear the</span>
+        <span class="line italic">Art of</span>
+        <span class="line">Elegance</span>
+      </h1>
+      <p class="hero-desc">Curated collections that speak to your individuality. Premium fabrics, timeless silhouettes, crafted for those who live beautifully.</p>
+      <div class="hero-cta">
+        <a href="#services" class="btn btn-gold">Shop Collections</a>
+        <a href="#about" class="btn btn-outline">Our Story</a>
+      </div>
+      <div class="hero-scroll">
+        <span class="scroll-line"></span>
+        Scroll to explore
+      </div>
+      <div class="hero-stats">
+        <div class="hs"><div class="hs-num">12K+</div><div class="hs-label">Happy Clients</div></div>
+        <div class="hs"><div class="hs-num">320+</div><div class="hs-label">Curated Pieces</div></div>
+        <div class="hs"><div class="hs-num">98%</div><div class="hs-label">Satisfaction Rate</div></div>
+      </div>
+    </div>
+
+    <!-- Right Visual -->
+    <div class="hero-visual">
+      <div class="hero-img">👗</div>
+      <!-- Floating product cards -->
+      <div class="hero-float hf1">
+        <div class="hf-tag">Bestseller</div>
+        <div class="hf-name">Silk Evening Gown</div>
+        <div class="hf-price">₹12,499</div>
+      </div>
+      <div class="hero-float hf2">
+        <div class="hf-tag">New Arrival</div>
+        <div class="hf-name">Linen Co-ord Set</div>
+        <div class="hf-price">₹5,999</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ MARQUEE ══════════════ -->
+<div class="marquee-bar" aria-hidden="true">
+  <div class="m-track">
+    <!-- Duplicated for seamless loop -->
+    <span class="m-item"><span class="m-dot"></span> Free Shipping Over ₹2,999</span>
+    <span class="m-item"><span class="m-dot"></span> New Arrivals Every Friday</span>
+    <span class="m-item"><span class="m-dot"></span> Sustainable Fabrics</span>
+    <span class="m-item"><span class="m-dot"></span> Easy 30-Day Returns</span>
+    <span class="m-item"><span class="m-dot"></span> Handcrafted in India</span>
+    <span class="m-item"><span class="m-dot"></span> Members Get 15% Off</span>
+    <span class="m-item"><span class="m-dot"></span> Free Shipping Over ₹2,999</span>
+    <span class="m-item"><span class="m-dot"></span> New Arrivals Every Friday</span>
+    <span class="m-item"><span class="m-dot"></span> Sustainable Fabrics</span>
+    <span class="m-item"><span class="m-dot"></span> Easy 30-Day Returns</span>
+    <span class="m-item"><span class="m-dot"></span> Handcrafted in India</span>
+    <span class="m-item"><span class="m-dot"></span> Members Get 15% Off</span>
+  </div>
+</div>
+
+<!-- ══════════════ ABOUT ══════════════ -->
+<section id="about" aria-label="About Luxe">
+  <div class="container">
+    <div class="about-grid">
+      <!-- Visual -->
+      <div class="about-visual reveal">
+        <div class="about-img">✨</div>
+        <div class="about-year">
+          <div class="ay-big">10+</div>
+          <div class="ay-small">Years of Style</div>
+        </div>
+      </div>
+
+      <!-- Copy -->
+      <div class="about-copy">
+        <div class="eyebrow">Our Story</div>
+        <h2 class="sec-title reveal">Fashion is not just<br>clothing — it's <em>identity</em></h2>
+        <p class="reveal d1">Founded in 2014, LUXE was born from a simple belief: every woman deserves to feel extraordinary in what she wears. We source only the finest fabrics — hand-woven silks, organic linens, and artisan-dyed cotton — from sustainable producers across India.</p>
+        <p class="reveal d1">Each piece in our collection is designed with intention, made to move with you through the seasons of your life. From boardrooms to beaches, we create fashion that tells your story.</p>
+        <div class="about-pillars reveal d2">
+          <div class="ap"><div class="ap-ic">🌿</div> Sustainably Sourced</div>
+          <div class="ap"><div class="ap-ic">🧵</div> Handcrafted Quality</div>
+          <div class="ap"><div class="ap-ic">♻️</div> Eco Packaging</div>
+          <div class="ap"><div class="ap-ic">🚚</div> Fast Delivery</div>
+        </div>
+        <a href="#services" class="btn btn-gold reveal d2">Explore Collections</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ SERVICES / COLLECTIONS ══════════════ -->
+<section id="services" aria-label="Collections">
+  <div class="container">
+    <div class="services-head reveal">
+      <div>
+        <div class="eyebrow">Collections</div>
+        <h2 class="sec-title">Curated for <em>Every Occasion</em></h2>
+        <p class="sec-sub">From everyday essentials to statement pieces, discover fashion that fits your life perfectly.</p>
+      </div>
+      <a href="#contact" class="btn btn-outline">View All</a>
+    </div>
+
+    <div class="services-grid">
+      <!-- Card 1 -->
+      <article class="sc reveal">
+        <div class="sc-img c1">👗</div>
+        <div class="sc-body">
+          <div class="sc-cat">Evening Wear</div>
+          <h3 class="sc-name">Silk Drape Gown</h3>
+          <p class="sc-desc">Floor-length pure silk with hand-embroidered neckline. Available in ivory, blush, and midnight.</p>
+          <div class="sc-foot">
+            <div class="sc-price"><span class="was">₹16,000</span>₹12,499</div>
+            <button class="sc-add">Add to Bag</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="sc reveal d1">
+        <div class="sc-img c2">👔</div>
+        <div class="sc-body">
+          <div class="sc-cat">Work Wear</div>
+          <h3 class="sc-name">Linen Power Blazer</h3>
+          <p class="sc-desc">Structured Belgian linen blazer with a relaxed silhouette. Perfect for the modern professional.</p>
+          <div class="sc-foot">
+            <div class="sc-price">₹8,299</div>
+            <button class="sc-add">Add to Bag</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="sc reveal d2">
+        <div class="sc-img c3">🧥</div>
+        <div class="sc-body">
+          <div class="sc-cat">Casual Luxe</div>
+          <h3 class="sc-name">Cotton Co-ord Set</h3>
+          <p class="sc-desc">Soft hand-woven cotton in earthy tones. The ideal weekend-to-brunch ensemble.</p>
+          <div class="sc-foot">
+            <div class="sc-price"><span class="was">₹7,500</span>₹5,999</div>
+            <button class="sc-add">Add to Bag</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 4 -->
+      <article class="sc reveal">
+        <div class="sc-img c4">👜</div>
+        <div class="sc-body">
+          <div class="sc-cat">Accessories</div>
+          <h3 class="sc-name">Woven Leather Tote</h3>
+          <p class="sc-desc">Artisan hand-woven genuine leather. Spacious, structured, and built to last a lifetime.</p>
+          <div class="sc-foot">
+            <div class="sc-price">₹14,999</div>
+            <button class="sc-add">Add to Bag</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 5 -->
+      <article class="sc reveal d1">
+        <div class="sc-img c5">🧣</div>
+        <div class="sc-body">
+          <div class="sc-cat">Festive Edit</div>
+          <h3 class="sc-name">Banarasi Silk Kurti</h3>
+          <p class="sc-desc">Traditional Banarasi weave reimagined with a contemporary cut. Celebrate in timeless style.</p>
+          <div class="sc-foot">
+            <div class="sc-price"><span class="was">₹11,000</span>₹8,499</div>
+            <button class="sc-add">Add to Bag</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 6 -->
+      <article class="sc reveal d2">
+        <div class="sc-img c6">👒</div>
+        <div class="sc-body">
+          <div class="sc-cat">Resort Wear</div>
+          <h3 class="sc-name">Breezy Maxi Dress</h3>
+          <p class="sc-desc">Lightweight organic linen with a tiered hem. Designed for golden hour and beyond.</p>
+          <div class="sc-foot">
+            <div class="sc-price">₹6,799</div>
+            <button class="sc-add">Add to Bag</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ TESTIMONIALS ══════════════ -->
+<section id="testimonials" aria-label="Customer Reviews">
+  <div class="container">
+    <div class="eyebrow" style="color:var(--gold)">Reviews</div>
+    <h2 class="sec-title" style="color:var(--white)">Loved by <em>Thousands</em></h2>
+    <p class="sec-sub">Real stories from real women who wear LUXE every day.</p>
+
+    <div class="testi-wrap" role="region" aria-label="Testimonial slider">
+      <div class="testi-track" id="testiTrack">
+
+        <div class="testi-slide" role="group" aria-label="Testimonial 1 of 4">
+          <div class="t-stars">★★★★★</div>
+          <blockquote class="t-quote">"I wore the Silk Drape Gown to my sister's wedding and received more compliments than the bride herself! The quality is absolutely unmatched — it felt like wearing liquid gold. LUXE has a customer for life."</blockquote>
+          <div class="t-author">
+            <div class="t-avatar">P</div>
+            <div>
+              <div class="t-name">Priya Nair</div>
+              <div class="t-role">Fashion Blogger, Kochi</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-slide" role="group" aria-label="Testimonial 2 of 4">
+          <div class="t-stars">★★★★★</div>
+          <blockquote class="t-quote">"The Linen Power Blazer is my weekly staple. It's perfectly structured but somehow still feels like wearing a hug. I've bought three colours already. The packaging was also beautiful — truly a premium experience end to end."</blockquote>
+          <div class="t-author">
+            <div class="t-avatar">A</div>
+            <div>
+              <div class="t-name">Aisha Mehta</div>
+              <div class="t-role">Entrepreneur, Mumbai</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-slide" role="group" aria-label="Testimonial 3 of 4">
+          <div class="t-stars">★★★★★</div>
+          <blockquote class="t-quote">"I was hesitant about buying online for the first time but LUXE made it effortless. The fit was perfect, delivery was super fast, and returns were zero hassle. The Banarasi Kurti is my new favourite outfit for every occasion."</blockquote>
+          <div class="t-author">
+            <div class="t-avatar">S</div>
+            <div>
+              <div class="t-name">Sunita Rao</div>
+              <div class="t-role">Teacher, Hyderabad</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-slide" role="group" aria-label="Testimonial 4 of 4">
+          <div class="t-stars">★★★★☆</div>
+          <blockquote class="t-quote">"The Woven Leather Tote is hands down the best bag I own. I use it for work, travel, and everything in between. Durable, stylish, and practical. Exactly what premium fashion should feel like — purposeful beauty."</blockquote>
+          <div class="t-author">
+            <div class="t-avatar">R</div>
+            <div>
+              <div class="t-name">Ritu Sharma</div>
+              <div class="t-role">Architect, Delhi</div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- end testi-track -->
+    </div>
+
+    <div class="testi-controls">
+      <button class="tc-btn" id="testiPrev" aria-label="Previous slide">&#8592;</button>
+      <button class="tc-btn" id="testiNext" aria-label="Next slide">&#8594;</button>
+      <div class="testi-dots">
+        <button class="td on" aria-label="Slide 1"></button>
+        <button class="td" aria-label="Slide 2"></button>
+        <button class="td" aria-label="Slide 3"></button>
+        <button class="td" aria-label="Slide 4"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ CONTACT ══════════════ -->
+<section id="contact" aria-label="Contact Us">
+  <div class="container">
+    <div class="contact-grid">
+      <!-- Info -->
+      <div>
+        <div class="eyebrow reveal">Get in Touch</div>
+        <h2 class="sec-title reveal">We'd love to<br><em>hear from you</em></h2>
+        <p class="reveal d1">Have a styling question, bulk order enquiry, or need help with sizing? Our team is here to help you find exactly what you're looking for.</p>
+        <div class="ci-list">
+          <div class="ci reveal d1">
+            <div class="ci-ic">📧</div>
+            <div><div class="ci-lbl">Email</div><div class="ci-val">hello@luxefashion.in</div></div>
+          </div>
+          <div class="ci reveal d2">
+            <div class="ci-ic">📞</div>
+            <div><div class="ci-lbl">Phone</div><div class="ci-val">+91 98765 43210</div></div>
+          </div>
+          <div class="ci reveal d2">
+            <div class="ci-ic">📍</div>
+            <div><div class="ci-lbl">Studio</div><div class="ci-val">12 Silk Lane, Chennai – 600001</div></div>
+          </div>
+          <div class="ci reveal d3">
+            <div class="ci-ic">🕐</div>
+            <div><div class="ci-lbl">Hours</div><div class="ci-val">Mon – Sat, 10 AM – 6 PM</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="contact-form reveal d1">
+        <div class="cf-title">Send us a Message</div>
+        <form id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="fg">
+              <label for="fname">First Name</label>
+              <input type="text" id="fname" name="fname" placeholder="Priya" required/>
+            </div>
+            <div class="fg">
+              <label for="lname">Last Name</label>
+              <input type="text" id="lname" name="lname" placeholder="Nair"/>
+            </div>
+          </div>
+          <div class="fg">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="priya@email.com" required/>
+          </div>
+          <div class="fg">
+            <label for="subject">Subject</label>
+            <select id="subject" name="subject">
+              <option value="">Select a topic...</option>
+              <option>Order Enquiry</option>
+              <option>Styling Help</option>
+              <option>Returns & Exchanges</option>
+              <option>Bulk / Corporate Orders</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Tell us how we can help you..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-gold btn-submit">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer id="footer" aria-label="Footer">
+  <div class="container">
+    <div class="footer-top">
+      <!-- Brand -->
+      <div>
+        <span class="fb-name">Luxe</span>
+        <span class="fb-tag">Premium Fashion</span>
+        <p class="fb-desc">Timeless style for the modern woman. Handcrafted in India, delivered to your door with love and care.</p>
+        <div class="socials">
+          <a href="#" class="soc-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="soc-btn" aria-label="Pinterest"><i class="fa-brands fa-pinterest"></i></a>
+          <a href="#" class="soc-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="soc-btn" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <!-- Shop -->
+      <div class="fc">
+        <h5>Shop</h5>
+        <ul>
+          <li><a href="#services">New Arrivals</a></li>
+          <li><a href="#services">Evening Wear</a></li>
+          <li><a href="#services">Work Wear</a></li>
+          <li><a href="#services">Festive Edit</a></li>
+          <li><a href="#services">Accessories</a></li>
+        </ul>
+      </div>
+
+      <!-- Help -->
+      <div class="fc">
+        <h5>Help</h5>
+        <ul>
+          <li><a href="#contact">Size Guide</a></li>
+          <li><a href="#contact">Shipping Info</a></li>
+          <li><a href="#contact">Returns Policy</a></li>
+          <li><a href="#contact">Track Order</a></li>
+          <li><a href="#contact">FAQ</a></li>
+        </ul>
+      </div>
+
+      <!-- Company -->
+      <div class="fc">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#about">Our Story</a></li>
+          <li><a href="#about">Sustainability</a></li>
+          <li><a href="#contact">Careers</a></li>
+          <li><a href="#contact">Press</a></li>
+          <li><a href="#contact">Partners</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 LUXE Fashion. All rights reserved.</span>
+      <span>Designed by <span>LogiPrompt by Absar</span></span>
+      <span>Privacy Policy &nbsp;|&nbsp; Terms of Service</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ================================================
+   LUXE — Main JavaScript
+   Author: LogiPrompt by Absar
+   ================================================ */
+
+document.addEventListener('DOMContentLoaded', function () {
+
+  /* ── 1. STICKY HEADER ON SCROLL ── */
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', function () {
+    header.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  /* ── 2. MOBILE MENU TOGGLE ── */
+  const ham  = document.getElementById('hamburger');
+  const mNav = document.getElementById('mobileMenu');
+  ham.addEventListener('click', function () {
+    ham.classList.toggle('active');
+    mNav.classList.toggle('open');
+    document.body.style.overflow = mNav.classList.contains('open') ? 'hidden' : '';
+  });
+  mNav.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      ham.classList.remove('active');
+      mNav.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+
+  /* ── 3. SMOOTH SCROLL NAVIGATION ── */
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var target = document.querySelector(a.getAttribute('href'));
+      if (!target) return;
+      e.preventDefault();
+      var offset = header.offsetHeight;
+      var top = target.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top: top, behavior: 'smooth' });
+    });
+  });
+
+  /* ── 4. ACTIVE NAV LINK ON SCROLL ── */
+  var sections = document.querySelectorAll('section[id]');
+  var navLinks = document.querySelectorAll('.nav-links a');
+  function updateActiveNav() {
+    var current = '';
+    sections.forEach(function (s) {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(function (a) {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  }
+  window.addEventListener('scroll', updateActiveNav, { passive: true });
+
+  /* ── 5. TESTIMONIAL SLIDER ── */
+  var track  = document.querySelector('.testi-track');
+  var slides = document.querySelectorAll('.testi-slide');
+  var dots   = document.querySelectorAll('.td');
+  var prevBtn = document.getElementById('testiPrev');
+  var nextBtn = document.getElementById('testiNext');
+  var current = 0;
+  var autoPlay;
+
+  function goTo(index) {
+    if (index < 0) index = slides.length - 1;
+    if (index >= slides.length) index = 0;
+    current = index;
+    track.style.transform = 'translateX(-' + current * 100 + '%)';
+    dots.forEach(function (d, i) { d.classList.toggle('on', i === current); });
+  }
+
+  function startAuto() { autoPlay = setInterval(function () { goTo(current + 1); }, 5000); }
+  function stopAuto()  { clearInterval(autoPlay); }
+
+  if (prevBtn) prevBtn.addEventListener('click', function () { stopAuto(); goTo(current - 1); startAuto(); });
+  if (nextBtn) nextBtn.addEventListener('click', function () { stopAuto(); goTo(current + 1); startAuto(); });
+  dots.forEach(function (d, i) {
+    d.addEventListener('click', function () { stopAuto(); goTo(i); startAuto(); });
+  });
+
+  // Touch swipe support
+  var startX = 0;
+  if (track) {
+    track.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
+    track.addEventListener('touchend', function (e) {
+      var diff = startX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 50) { stopAuto(); goTo(diff > 0 ? current + 1 : current - 1); startAuto(); }
+    }, { passive: true });
+  }
+  goTo(0);
+  startAuto();
+
+  /* ── 6. SCROLL REVEAL ANIMATION ── */
+  var reveals = document.querySelectorAll('.reveal');
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(function (el) { observer.observe(el); });
+
+  /* ── 7. CONTACT FORM FEEDBACK ── */
+  var form = document.getElementById('contactForm');
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var btn = form.querySelector('.btn-submit');
+      var original = btn.textContent;
+      btn.textContent = 'Sending...';
+      btn.disabled = true;
+      setTimeout(function () {
+        btn.textContent = '✓ Message Sent!';
+        btn.style.background = '#4CAF50';
+        setTimeout(function () {
+          btn.textContent = original;
+          btn.style.background = '';
+          btn.disabled = false;
+          form.reset();
+        }, 3000);
+      }, 1500);
+    });
+  }
+
+  /* ── 8. CART COUNTER (Demo) ── */
+  var addBtns = document.querySelectorAll('.sc-add');
+  var badge   = document.querySelector('.cart-badge');
+  var count   = 0;
+  addBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      count++;
+      if (badge) badge.textContent = count;
+      var orig = btn.textContent;
+      btn.textContent = 'Added ✓';
+      btn.style.background = '#C9A84C';
+      btn.style.color = '#fff';
+      setTimeout(function () { btn.textContent = orig; btn.style.background = ''; btn.style.color = ''; }, 1800);
+    });
+  });
+
+});
+
+</script>
+</body>
+</html>
